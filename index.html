@@ -12,79 +12,83 @@
   --navy:#16294D; --gold:#F2A93B; --coral:#EE7B6B; --sage:#8FBF9F;
   --sky:#BFDDF0; --cream:#FFF9F0; --ink:#2B2F3A; --muted:#6b7183;
   --serif:'Fraunces',Georgia,serif; --sans:'Nunito Sans',Arial,sans-serif;
-  --logo-height:13mm;   /* logo size */
+
+  /* ===== EDIT THESE TO CHANGE SIZES ===== */
+  --fs-text:9.4pt;      /* main text */
+  --fs-label:7.2pt;     /* small caps labels above each line */
+  --fs-option:9pt;      /* tick-box options */
+  --box:3.8mm;          /* tick-box size */
+  --line-h:6mm;         /* height of each writing line */
+  --logo-height:13mm;
   --logo-text:block;    /* set to none if logo.png already contains the words "First Horizon" */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{background:#e8e2d6;font-family:var(--sans);color:var(--ink);font-size:8.8pt;line-height:1.4}
+body{background:#e8e2d6;font-family:var(--sans);color:var(--ink);font-size:var(--fs-text);line-height:1.35}
 a{color:inherit;text-decoration:none}
 
 .page{
   width:210mm;height:297mm;margin:10mm auto;background:#fff;position:relative;overflow:hidden;
-  padding:10mm 13mm 12mm;box-shadow:0 8px 30px rgba(22,41,77,.18);
-  display:flex;flex-direction:column;gap:3.2mm;
+  padding:9mm 13mm 11mm;box-shadow:0 8px 30px rgba(22,41,77,.18);
+  display:flex;flex-direction:column;gap:2.7mm;
 }
 h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;line-height:1.15}
 
 /* header */
-.head{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--gold);padding-bottom:3mm}
+.head{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--gold);padding-bottom:2.5mm}
 .logo{display:flex;align-items:center;gap:3mm}
 .logo-img{height:var(--logo-height);width:auto;display:block}
 .logo .txt{display:var(--logo-text)}
 .logo .b{font-family:var(--serif);font-weight:700;font-size:14pt;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);line-height:1}
 .logo .s{font-size:6pt;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-top:1mm}
-.formno{text-align:right;font-size:7pt;color:var(--muted);line-height:1.5}
+.formno{text-align:right;font-size:7.5pt;color:var(--muted);line-height:1.6}
 .formno b{color:var(--navy)}
 .formno .box{display:inline-block;width:32mm;border-bottom:1px solid rgba(22,41,77,.5);height:4.5mm;vertical-align:bottom}
 
 .title{display:flex;align-items:center;justify-content:space-between;gap:6mm}
-.title h1{font-size:17pt}
-.title .tag{background:var(--gold);color:var(--navy);font-weight:800;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;padding:1.8mm 4mm;border-radius:20mm;white-space:nowrap}
-.intro{font-size:8.5pt;color:var(--muted);font-style:italic}
+.title h1{font-size:18pt}
+.title .tag{background:var(--gold);color:var(--navy);font-weight:800;font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;padding:1.8mm 4mm;border-radius:20mm;white-space:nowrap}
+.intro{font-size:8.8pt;color:var(--muted);font-style:italic;line-height:1.35}
 
 /* section header */
-.sh{display:flex;align-items:center;gap:2.5mm;background:var(--navy);color:var(--cream);border-radius:20mm;padding:1.3mm 4mm 1.3mm 1.3mm;margin-top:1mm}
-.sh .l{width:6mm;height:6mm;border-radius:50%;background:var(--gold);color:var(--navy);font-family:var(--serif);font-weight:700;font-size:10pt;display:flex;align-items:center;justify-content:center;flex:none}
-.sh h2{font-size:10.5pt;color:var(--cream)}
-.sh span{margin-left:auto;font-size:6.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.sh{display:flex;align-items:center;gap:2.5mm;background:var(--navy);color:var(--cream);border-radius:20mm;padding:1.3mm 4mm 1.3mm 1.3mm;margin-top:.8mm}
+.sh .l{width:6.4mm;height:6.4mm;border-radius:50%;background:var(--gold);color:var(--navy);font-family:var(--serif);font-weight:700;font-size:10.5pt;display:flex;align-items:center;justify-content:center;flex:none}
+.sh h2{font-size:11pt;color:var(--cream)}
+.sh span{margin-left:auto;font-size:6.8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:800}
 
 /* fields */
 .row{display:grid;gap:4mm}
 .c2{grid-template-columns:1fr 1fr}
 .c3{grid-template-columns:1fr 1fr 1fr}
 .c4{grid-template-columns:1.6fr 1fr 1fr 1fr}
-.f label{display:block;font-size:6.5pt;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.ln{height:6mm;border-bottom:1px solid rgba(22,41,77,.45)}
-.sub{font-size:8pt;font-weight:800;color:var(--coral);letter-spacing:.1em;text-transform:uppercase;margin-top:.5mm}
+.f label{display:block;font-size:var(--fs-label);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.25}
+.ln{height:var(--line-h);border-bottom:1px solid rgba(22,41,77,.45)}
+.sub{font-size:8.4pt;font-weight:800;color:var(--coral);letter-spacing:.1em;text-transform:uppercase}
 
 /* checkboxes */
-.opts{display:flex;flex-wrap:wrap;gap:1.5mm 5mm;align-items:center;padding-top:1mm}
-.cb{display:inline-flex;align-items:center;gap:1.6mm;font-size:8.3pt}
-.cb i{display:inline-block;width:3.3mm;height:3.3mm;border:1.2px solid var(--navy);border-radius:.8mm;flex:none;background:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:1.2mm 4.5mm;align-items:center;padding-top:1mm}
+.cb{display:inline-flex;align-items:center;gap:1.7mm;font-size:var(--fs-option)}
+.cb i{display:inline-block;width:var(--box);height:var(--box);border:1.2px solid var(--navy);border-radius:.8mm;flex:none;background:#fff}
 .cb.r i{border-radius:50%}
-.lab{font-size:7.5pt;font-weight:800;color:var(--navy)}
+.lab{font-size:8pt;font-weight:800;color:var(--navy)}
 
-/* panels */
+/* declaration + signatures */
 .panel{background:var(--cream);border-radius:3mm;padding:2.5mm 4mm;border:1px solid rgba(22,41,77,.1)}
-.consent{font-size:7.6pt;line-height:1.35}
-.consent li{list-style:none;display:flex;gap:2mm;margin-bottom:1mm;align-items:flex-start}
+.consent{font-size:8.4pt;line-height:1.3}
+.consent li{list-style:none;display:flex;gap:2mm;margin-bottom:.9mm;align-items:flex-start}
 .consent li .cb{margin-top:.3mm}
-.sign{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6mm;margin-top:1.5mm}
-.office{border:1.5px dashed var(--navy);border-radius:3mm;padding:2mm 4mm;background:#f7f9fc}
-.office .t{font-size:7pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:.5mm}
-.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:4mm;border-top:1px solid rgba(22,41,77,.15);padding-top:2mm;font-size:6.8pt;color:var(--muted)}
-.foot b{color:var(--navy)}
-.legal{font-size:6.3pt;color:var(--muted);line-height:1.3}
+.legal{font-size:6.8pt;color:var(--muted);line-height:1.3;margin-top:.8mm}
 
-/* ===== PAGE 2 COMPACT FIT (this is the fix) ===== */
-.p2{gap:2.2mm;padding-bottom:10mm}
-.p2 .head{padding-bottom:2mm}
-.p2 .sh{margin-top:.5mm}
-.p2 .ln{height:5.4mm}
-.p2 .opts{padding-top:.6mm;gap:1mm 4mm}
-.p2 .cb{font-size:8pt}
-.p2 .row{gap:3mm}
+.signs{display:grid;grid-template-columns:1.35fr 1.35fr .8fr;gap:6mm;padding:0 1mm}
+.sbox label{display:block;font-size:var(--fs-label);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);line-height:1.25}
+.sbox small{display:block;font-size:6.5pt;color:var(--muted);font-style:italic}
+.sbox .sl{height:13mm;border-bottom:1.2px solid var(--navy);border-radius:0}
+.sbox.seal .sl{border:1.2px dashed rgba(22,41,77,.5);border-radius:2mm;height:13mm}
+
+.office{border:1.5px dashed var(--navy);border-radius:3mm;padding:1.8mm 4mm;background:#f7f9fc}
+.office .t{font-size:7.2pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:4mm;border-top:1px solid rgba(22,41,77,.15);padding-top:1.8mm;font-size:7pt;color:var(--muted)}
+.foot b{color:var(--navy)}
 
 @media screen{.page.overflow{outline:4px solid red}}
 @page{size:A4;margin:0}
@@ -95,7 +99,7 @@ h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;line-height:
 }
 @media screen and (max-width:820px){
   .page{width:100%;height:auto;margin:0 0 10px;padding:16px}
-  .c2,.c3,.c4,.sign{grid-template-columns:1fr}
+  .c2,.c3,.c4,.signs{grid-template-columns:1fr}
   .title{flex-direction:column;align-items:flex-start}
 }
 </style>
@@ -119,15 +123,15 @@ h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;line-height:
     <h1>Admission Enquiry Form</h1>
     <div class="tag">Academic Year 2027-28</div>
   </div>
-  <p class="intro">Thank you for considering First Horizon. This form helps us get to know your child and your family before we meet. There are no right or wrong answers. Please write in CAPITAL LETTERS where possible.</p>
+  <p class="intro">Thank you for considering First Horizon. This form helps us get to know your child and family before we meet. There are no right or wrong answers. Please write in CAPITAL LETTERS.</p>
 
   <!-- SECTION A -->
   <div class="sh"><div class="l">A</div><h2>About Your Child</h2></div>
 
-  <div class="row"><div class="f"><label>Child's full name (as on birth certificate)</label><div class="ln"></div></div></div>
+  <div class="f"><label>Child's full name (as on birth certificate)</label><div class="ln"></div></div>
   <div class="row c3">
-    <div class="f"><label>Date of birth (DD / MM / YYYY)</label><div class="ln"></div></div>
-    <div class="f"><label>Age today (years / months)</label><div class="ln"></div></div>
+    <div class="f"><label>Date of birth (DD/MM/YYYY)</label><div class="ln"></div></div>
+    <div class="f"><label>Age today (yrs / months)</label><div class="ln"></div></div>
     <div class="f"><label>Gender</label>
       <div class="opts"><span class="cb r"><i></i>Girl</span><span class="cb r"><i></i>Boy</span><span class="cb r"><i></i>Other</span></div>
     </div>
@@ -148,16 +152,16 @@ h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;line-height:
     <div class="f"><label>Other languages spoken at home</label><div class="ln"></div></div>
   </div>
   <div class="row c2">
-    <div class="f"><label>Has your child attended a preschool / daycare before?</label>
-      <div class="opts"><span class="cb r"><i></i>No</span><span class="cb r"><i></i>Yes, name:</span></div>
+    <div class="f"><label>Attended a preschool / daycare before?</label>
+      <div class="opts"><span class="cb r"><i></i>No</span><span class="cb r"><i></i>Yes (write name →)</span></div>
     </div>
-    <div class="f"><label>Name of previous preschool / daycare (if any)</label><div class="ln"></div></div>
+    <div class="f"><label>Name of previous preschool (if any)</label><div class="ln"></div></div>
   </div>
   <div class="row c2">
-    <div class="f"><label>Does your child have a sibling at First Horizon?</label>
-      <div class="opts"><span class="cb r"><i></i>No</span><span class="cb r"><i></i>Yes</span></div>
+    <div class="f"><label>Sibling studying at First Horizon?</label>
+      <div class="opts"><span class="cb r"><i></i>No</span><span class="cb r"><i></i>Yes (write name →)</span></div>
     </div>
-    <div class="f"><label>Sibling's name and class (if yes)</label><div class="ln"></div></div>
+    <div class="f"><label>Sibling's name and class</label><div class="ln"></div></div>
   </div>
 
   <!-- SECTION B -->
@@ -193,11 +197,11 @@ h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;line-height:
   <div class="row c3">
     <div class="f"><label>Area / Locality</label><div class="ln"></div></div>
     <div class="f"><label>PIN code</label><div class="ln"></div></div>
-    <div class="f"><label>Alternate contact (name &amp; number)</label><div class="ln"></div></div>
+    <div class="f"><label>Alternate contact (name, number)</label><div class="ln"></div></div>
   </div>
   <div class="row c2">
     <div class="f"><label>Best way to reach you</label>
-      <div class="opts"><span class="cb"><i></i>Phone call</span><span class="cb"><i></i>WhatsApp</span><span class="cb"><i></i>Email</span></div>
+      <div class="opts"><span class="cb"><i></i>Call</span><span class="cb"><i></i>WhatsApp</span><span class="cb"><i></i>Email</span></div>
     </div>
     <div class="f"><label>Best time for our call</label>
       <div class="opts"><span class="cb"><i></i>Morning</span><span class="cb"><i></i>Afternoon</span><span class="cb"><i></i>Evening</span></div>
@@ -210,14 +214,14 @@ h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;line-height:
   </div>
 </section>
 
-<!-- ======================= PAGE 2 (COMPACT) ======================= -->
-<section class="page p2">
+<!-- ======================= PAGE 2 ======================= -->
+<section class="page">
   <div class="head">
     <div class="logo">
       <img class="logo-img" src="logo.png?v=2" alt="First Horizon by Dnyanoday logo">
       <div class="txt"><div class="b">First Horizon</div><div class="s">by Dnyanoday</div></div>
     </div>
-    <div class="formno"><div><b>Child's name:</b> <span class="box" style="width:42mm"></span></div></div>
+    <div class="formno"><div><b>Child's name:</b> <span class="box" style="width:44mm"></span></div></div>
   </div>
 
   <!-- SECTION C -->
@@ -287,7 +291,7 @@ h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;line-height:
       <span class="cb"><i></i>Friend / family</span><span class="cb"><i></i>Current parent</span>
       <span class="cb"><i></i>Flyer</span><span class="cb"><i></i>Website</span>
       <span class="cb"><i></i>Social media</span><span class="cb"><i></i>Banner</span>
-      <span class="cb"><i></i>Other: __________</span>
+      <span class="cb"><i></i>Other: ________</span>
     </div>
   </div>
 
@@ -299,23 +303,25 @@ h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;line-height:
       <li><span class="cb"><i></i></span><span>I understand this is an enquiry only and does not guarantee a seat. Seats are allotted first-come, first-served after documents and fee payment.</span></li>
     </ul>
     <p class="legal">Your details are used only for admissions communication and early-learning planning. They are kept confidential and not shared with third parties.</p>
-    <div class="sign">
-      <div class="f"><label>Parent / guardian signature</label><div class="ln" style="height:7mm"></div></div>
-      <div class="f"><label>Name</label><div class="ln" style="height:7mm"></div></div>
-      <div class="f"><label>Date</label><div class="ln" style="height:7mm"></div></div>
-    </div>
+  </div>
+
+  <!-- SIGNATURES -->
+  <div class="signs">
+    <div class="sbox"><div class="sl"></div><label>Parent / Guardian signature</label><small>Name: ______________________</small></div>
+    <div class="sbox seal"><div class="sl"></div><label>Principal's signature &amp; seal</label><small>First Horizon by Dnyanoday</small></div>
+    <div class="sbox"><div class="sl"></div><label>Date</label><small>DD / MM / YYYY</small></div>
   </div>
 
   <!-- OFFICE USE -->
   <div class="office">
     <div class="t">For office use only</div>
     <div class="row c4">
-      <div class="f"><label>Received by</label><div class="ln"></div></div>
-      <div class="f"><label>Call made on</label><div class="ln"></div></div>
-      <div class="f"><label>Visit date</label><div class="ln"></div></div>
-      <div class="f"><label>Meeting date</label><div class="ln"></div></div>
+      <div class="f"><label>Received by</label><div class="ln" style="height:5mm"></div></div>
+      <div class="f"><label>Call made on</label><div class="ln" style="height:5mm"></div></div>
+      <div class="f"><label>Visit date</label><div class="ln" style="height:5mm"></div></div>
+      <div class="f"><label>Meeting date</label><div class="ln" style="height:5mm"></div></div>
     </div>
-    <div class="opts">
+    <div class="opts" style="padding-top:.8mm">
       <span class="lab">Status:</span>
       <span class="cb"><i></i>New</span><span class="cb"><i></i>Called</span><span class="cb"><i></i>Visit set</span>
       <span class="cb"><i></i>Visited</span><span class="cb"><i></i>Applied</span><span class="cb"><i></i>Offered</span>
