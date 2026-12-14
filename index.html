@@ -22,7 +22,7 @@ a{color:inherit;text-decoration:none}
 
 .page{
   width:210mm;height:297mm;margin:10mm auto;background:#fff;position:relative;overflow:hidden;
-  padding:10mm 13mm 14mm;box-shadow:0 8px 30px rgba(22,41,77,.18);
+  padding:10mm 13mm 12mm;box-shadow:0 8px 30px rgba(22,41,77,.18);
   display:flex;flex-direction:column;gap:3.2mm;
 }
 h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;line-height:1.15}
@@ -56,9 +56,7 @@ h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;line-height:
 .c4{grid-template-columns:1.6fr 1fr 1fr 1fr}
 .f label{display:block;font-size:6.5pt;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .ln{height:6mm;border-bottom:1px solid rgba(22,41,77,.45)}
-.f.tall .ln{height:6.2mm}
 .sub{font-size:8pt;font-weight:800;color:var(--coral);letter-spacing:.1em;text-transform:uppercase;margin-top:.5mm}
-.hint{font-size:7pt;color:var(--muted);font-style:italic}
 
 /* checkboxes */
 .opts{display:flex;flex-wrap:wrap;gap:1.5mm 5mm;align-items:center;padding-top:1mm}
@@ -67,17 +65,26 @@ h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;line-height:
 .cb.r i{border-radius:50%}
 .lab{font-size:7.5pt;font-weight:800;color:var(--navy)}
 
-/* boxes */
-.panel{background:var(--cream);border-radius:3mm;padding:2.8mm 4mm;border:1px solid rgba(22,41,77,.1)}
-.consent{font-size:7.8pt;line-height:1.45}
-.consent li{list-style:none;display:flex;gap:2mm;margin-bottom:1.2mm;align-items:flex-start}
-.consent li i{margin-top:.6mm}
-.sign{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6mm;margin-top:3mm}
-.office{border:1.5px dashed var(--navy);border-radius:3mm;padding:2.5mm 4mm;background:#f7f9fc}
-.office .t{font-size:7pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:1mm}
+/* panels */
+.panel{background:var(--cream);border-radius:3mm;padding:2.5mm 4mm;border:1px solid rgba(22,41,77,.1)}
+.consent{font-size:7.6pt;line-height:1.35}
+.consent li{list-style:none;display:flex;gap:2mm;margin-bottom:1mm;align-items:flex-start}
+.consent li .cb{margin-top:.3mm}
+.sign{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6mm;margin-top:1.5mm}
+.office{border:1.5px dashed var(--navy);border-radius:3mm;padding:2mm 4mm;background:#f7f9fc}
+.office .t{font-size:7pt;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:.5mm}
 .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:4mm;border-top:1px solid rgba(22,41,77,.15);padding-top:2mm;font-size:6.8pt;color:var(--muted)}
 .foot b{color:var(--navy)}
-.legal{font-size:6.3pt;color:var(--muted);line-height:1.35}
+.legal{font-size:6.3pt;color:var(--muted);line-height:1.3}
+
+/* ===== PAGE 2 COMPACT FIT (this is the fix) ===== */
+.p2{gap:2.2mm;padding-bottom:10mm}
+.p2 .head{padding-bottom:2mm}
+.p2 .sh{margin-top:.5mm}
+.p2 .ln{height:5.4mm}
+.p2 .opts{padding-top:.6mm;gap:1mm 4mm}
+.p2 .cb{font-size:8pt}
+.p2 .row{gap:3mm}
 
 @media screen{.page.overflow{outline:4px solid red}}
 @page{size:A4;margin:0}
@@ -203,8 +210,8 @@ h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;line-height:
   </div>
 </section>
 
-<!-- ======================= PAGE 2 ======================= -->
-<section class="page">
+<!-- ======================= PAGE 2 (COMPACT) ======================= -->
+<section class="page p2">
   <div class="head">
     <div class="logo">
       <img class="logo-img" src="logo.png?v=2" alt="First Horizon by Dnyanoday logo">
@@ -217,36 +224,35 @@ h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;line-height:
   <div class="sh"><div class="l">C</div><h2>Getting to Know Your Child</h2><span>Helps our teachers prepare</span></div>
 
   <div class="row c2">
-    <div class="f"><label>What does your child love doing most?</label><div class="ln"></div><div class="ln"></div></div>
-    <div class="f"><label>What does your child find difficult or scary?</label><div class="ln"></div><div class="ln"></div></div>
+    <div class="f"><label>What does your child love doing most?</label><div class="ln"></div></div>
+    <div class="f"><label>What does your child find difficult or scary?</label><div class="ln"></div></div>
   </div>
   <div class="row c3">
     <div class="f"><label>Speaks in</label>
-      <div class="opts"><span class="cb"><i></i>Words</span><span class="cb"><i></i>Short sentences</span><span class="cb"><i></i>Full sentences</span></div>
+      <div class="opts"><span class="cb"><i></i>Words</span><span class="cb"><i></i>Phrases</span><span class="cb"><i></i>Sentences</span></div>
     </div>
     <div class="f"><label>Toilet habits</label>
-      <div class="opts"><span class="cb"><i></i>Trained</span><span class="cb"><i></i>In progress</span><span class="cb"><i></i>Diapers</span></div>
+      <div class="opts"><span class="cb"><i></i>Trained</span><span class="cb"><i></i>Learning</span><span class="cb"><i></i>Diapers</span></div>
     </div>
     <div class="f"><label>Eats</label>
-      <div class="opts"><span class="cb"><i></i>On their own</span><span class="cb"><i></i>With help</span></div>
+      <div class="opts"><span class="cb"><i></i>Alone</span><span class="cb"><i></i>With help</span></div>
     </div>
   </div>
   <div class="row c2">
-    <div class="f"><label>Any allergies or medical conditions we should know about?</label><div class="ln"></div></div>
-    <div class="f"><label>Are immunisations up to date?</label>
+    <div class="f"><label>Any allergies or medical conditions?</label><div class="ln"></div></div>
+    <div class="f"><label>Immunisations up to date?</label>
       <div class="opts"><span class="cb r"><i></i>Yes</span><span class="cb r"><i></i>No</span><span class="cb r"><i></i>Not sure</span></div>
     </div>
   </div>
-  <div class="f"><label>Any special support, learning, speech or developmental needs you would like to share? (Optional. Shared in confidence.)</label><div class="ln"></div><div class="ln"></div></div>
+  <div class="f"><label>Any special support or developmental needs you'd like to share? (Optional, kept in confidence)</label><div class="ln"></div></div>
 
   <!-- SECTION D -->
-  <div class="sh"><div class="l">D</div><h2>Our Partnership</h2><span>Parents + teachers, together</span></div>
-  <p class="hint">We believe parents and teachers are equally responsible for a child's growth. Tell us how we can work best with you.</p>
+  <div class="sh"><div class="l">D</div><h2>Our Partnership</h2><span>Parents + teachers, equally responsible</span></div>
 
   <div class="f">
     <label>What matters most to you in your child's early years? (Tick up to 3)</label>
     <div class="opts">
-      <span class="cb"><i></i>Safety &amp; care</span><span class="cb"><i></i>Confidence &amp; communication</span>
+      <span class="cb"><i></i>Safety &amp; care</span><span class="cb"><i></i>Confidence</span>
       <span class="cb"><i></i>Values &amp; character</span><span class="cb"><i></i>Early reading &amp; numbers</span>
       <span class="cb"><i></i>Creativity &amp; play</span><span class="cb"><i></i>Social skills</span>
       <span class="cb"><i></i>Independence</span><span class="cb"><i></i>School readiness</span>
@@ -255,19 +261,19 @@ h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;line-height:
   <div class="f">
     <label>How would you like to be involved? (Tick all that apply)</label>
     <div class="opts">
-      <span class="cb"><i></i>Regular parent-teacher conversations</span>
-      <span class="cb"><i></i>"Home Horizon" activities at home</span>
+      <span class="cb"><i></i>Parent-teacher conversations</span>
+      <span class="cb"><i></i>"Home Horizon" activities</span>
       <span class="cb"><i></i>Parent workshops</span>
-      <span class="cb"><i></i>Sharing my skills / story with the class</span>
-      <span class="cb"><i></i>Volunteering at school events</span>
+      <span class="cb"><i></i>Sharing my skills with the class</span>
+      <span class="cb"><i></i>Volunteering at events</span>
     </div>
   </div>
-  <div class="f"><label>In one or two lines: what is your biggest hope for your child at First Horizon?</label><div class="ln"></div><div class="ln"></div></div>
+  <div class="f"><label>What is your biggest hope for your child at First Horizon?</label><div class="ln"></div><div class="ln"></div></div>
 
   <!-- SECTION E -->
   <div class="sh"><div class="l">E</div><h2>Your Next Step</h2></div>
   <div class="row c3">
-    <div class="f"><label>I would like a campus visit on</label><div class="ln"></div></div>
+    <div class="f"><label>Campus visit on (date)</label><div class="ln"></div></div>
     <div class="f"><label>Preferred time</label>
       <div class="opts"><span class="cb"><i></i>Morning</span><span class="cb"><i></i>Afternoon</span></div>
     </div>
@@ -280,23 +286,23 @@ h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;line-height:
     <div class="opts">
       <span class="cb"><i></i>Friend / family</span><span class="cb"><i></i>Current parent</span>
       <span class="cb"><i></i>Flyer</span><span class="cb"><i></i>Website</span>
-      <span class="cb"><i></i>Social media</span><span class="cb"><i></i>Hoarding / banner</span>
-      <span class="cb"><i></i>Other: ________________</span>
+      <span class="cb"><i></i>Social media</span><span class="cb"><i></i>Banner</span>
+      <span class="cb"><i></i>Other: __________</span>
     </div>
   </div>
 
   <!-- DECLARATION -->
   <div class="panel">
     <ul class="consent">
-      <li><span class="cb"><i></i></span><span>I confirm that the information given above is true to the best of my knowledge.</span></li>
-      <li><span class="cb"><i></i></span><span>I agree that First Horizon may contact me by phone, WhatsApp, SMS or email about this enquiry and admissions.</span></li>
-      <li><span class="cb"><i></i></span><span>I understand this form is an enquiry only. It does not guarantee a seat. Seats are limited and allotted on a first-come, first-served basis after documents and fee payment.</span></li>
+      <li><span class="cb"><i></i></span><span>I confirm the information above is true to the best of my knowledge.</span></li>
+      <li><span class="cb"><i></i></span><span>I agree that First Horizon may contact me by phone, WhatsApp, SMS or email about admissions.</span></li>
+      <li><span class="cb"><i></i></span><span>I understand this is an enquiry only and does not guarantee a seat. Seats are allotted first-come, first-served after documents and fee payment.</span></li>
     </ul>
-    <p class="legal">The details you share are used only for admissions communication and for planning your child's early learning. They are kept confidential and are not shared with third parties.</p>
+    <p class="legal">Your details are used only for admissions communication and early-learning planning. They are kept confidential and not shared with third parties.</p>
     <div class="sign">
-      <div class="f"><label>Parent / guardian signature</label><div class="ln" style="height:9mm"></div></div>
-      <div class="f"><label>Name</label><div class="ln" style="height:9mm"></div></div>
-      <div class="f"><label>Date</label><div class="ln" style="height:9mm"></div></div>
+      <div class="f"><label>Parent / guardian signature</label><div class="ln" style="height:7mm"></div></div>
+      <div class="f"><label>Name</label><div class="ln" style="height:7mm"></div></div>
+      <div class="f"><label>Date</label><div class="ln" style="height:7mm"></div></div>
     </div>
   </div>
 
@@ -309,17 +315,17 @@ h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;line-height:
       <div class="f"><label>Visit date</label><div class="ln"></div></div>
       <div class="f"><label>Meeting date</label><div class="ln"></div></div>
     </div>
-    <div class="opts" style="margin-top:1mm">
+    <div class="opts">
       <span class="lab">Status:</span>
-      <span class="cb"><i></i>New</span><span class="cb"><i></i>Called</span><span class="cb"><i></i>Visit scheduled</span>
-      <span class="cb"><i></i>Visited</span><span class="cb"><i></i>Applied</span><span class="cb"><i></i>Seat offered</span>
+      <span class="cb"><i></i>New</span><span class="cb"><i></i>Called</span><span class="cb"><i></i>Visit set</span>
+      <span class="cb"><i></i>Visited</span><span class="cb"><i></i>Applied</span><span class="cb"><i></i>Offered</span>
       <span class="cb"><i></i>Confirmed</span><span class="cb"><i></i>Not proceeding</span>
     </div>
   </div>
 
   <div class="foot">
     <span><b>First Horizon</b> by Dnyanoday · Madhav Nagar, Kaulkhed, Akola</span>
-    <span>📱 <a href="https://wa.me/917887891059">7887891059</a> · 📞 <a href="tel:+917588091984">7588091984</a> · ✉️ firsthorizonadmin@gmail.com · 🌐 firsthorizon.in</span>
+    <span>📱 <a href="https://wa.me/917887891059">7887891059</a> · 📞 <a href="tel:+917588091984">7588091984</a> · firsthorizon.in</span>
   </div>
 </section>
 
