@@ -10,16 +10,16 @@
 <style>
 :root{
   /* ====== TUNE HERE ====== */
-  --fs-text:9.2pt;
-  --fs-label:7.2pt;
-  --fs-option:8.8pt;
-  --box:3.8mm;
-  --line-h:6mm;
-  --sign-h:13mm;
-  --photo-child:26mm;   /* child photo square */
-  --photo-par:22mm;     /* mother / father / guardian photo squares */
+  --fs-text:9.8pt;
+  --fs-label:7.8pt;
+  --fs-option:9.5pt;
+  --box:4.2mm;
+  --line-h:6.8mm;
+  --sign-h:14mm;
+  --photo-w:35mm;      /* passport photo width  */
+  --photo-h:45mm;      /* passport photo height */
   --logo-height:13mm;
-  --logo-text:block;    /* set to none if your logo already shows the name */
+  --logo-text:block;   /* set to none if your logo already shows the name */
   /* ======================= */
   --navy:#16294D; --gold:#F2A93B; --coral:#EE7B6B; --sage:#8FBF9F;
   --sky:#BFDDF0; --cream:#FFF9F0; --ink:#2B2F3A; --muted:#6b7183;
@@ -37,7 +37,7 @@ body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink);background:#e9e
 .page > *{flex-shrink:0}
 .page.over{outline:3px solid red}
 
-/* Body: spreads leftover space evenly BETWEEN sections */
+/* Body: spreads any leftover space evenly BETWEEN sections */
 .body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
 .body > *{flex-shrink:0}
 
@@ -48,101 +48,100 @@ body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink);background:#e9e
 .brand img{height:var(--logo-height);width:auto;display:block}
 .brand .nm{display:var(--logo-text);line-height:1.1}
 .brand .nm b{font-family:'Fraunces',serif;font-size:14pt;color:var(--navy)}
-.brand .nm small{display:block;font-size:7.5pt;color:var(--muted);font-weight:600}
+.brand .nm small{display:block;font-size:8pt;color:var(--muted);font-weight:600}
 .ttl{text-align:right}
-.ttl h1{font-family:'Fraunces',serif;font-size:15pt;color:var(--navy);line-height:1.1}
-.ttl p{font-size:7.5pt;color:var(--coral);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ttl h1{font-family:'Fraunces',serif;font-size:16pt;color:var(--navy);line-height:1.1}
+.ttl p{font-size:8pt;color:var(--coral);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 
 .intro{font-size:var(--fs-text);color:var(--muted);line-height:1.35;margin-bottom:1.5mm}
 .intro b{color:var(--navy)}
 
 /* Section titles */
-.sec{display:flex;align-items:center;gap:2mm;margin:0 0 1mm}
-.sec .tag{width:6mm;height:6mm;border-radius:1.5mm;background:var(--navy);color:var(--gold);
-  font-family:'Fraunces',serif;font-weight:700;font-size:10pt;display:flex;align-items:center;justify-content:center}
-.sec h2{font-family:'Fraunces',serif;font-size:11pt;color:var(--navy)}
-.sec .sub{font-size:7.5pt;color:var(--muted);margin-left:auto;font-style:italic}
+.sec{display:flex;align-items:center;gap:2mm;margin:0 0 1.2mm}
+.sec .tag{width:6.5mm;height:6.5mm;border-radius:1.5mm;background:var(--navy);color:var(--gold);
+  font-family:'Fraunces',serif;font-weight:700;font-size:11pt;display:flex;align-items:center;justify-content:center}
+.sec h2{font-family:'Fraunces',serif;font-size:12.5pt;color:var(--navy)}
+.sec .sub{font-size:8pt;color:var(--muted);margin-left:auto;font-style:italic}
 
 /* Fields */
-.row{display:flex;gap:4mm}
+.row{display:flex;gap:4mm;align-items:flex-end}
 .f{flex:1;display:flex;align-items:flex-end;gap:2mm;height:var(--line-h);
   border-bottom:.25mm solid #9aa3b5;padding-bottom:.6mm;min-width:0}
 .f label{white-space:nowrap;font-size:var(--fs-label);font-weight:800;color:var(--muted);
   text-transform:uppercase;letter-spacing:.03em}
 .f.w2{flex:2}
-.q{font-weight:800;color:var(--navy);font-size:var(--fs-text);margin-top:1.4mm;line-height:1.25}
-.q i{font-weight:600;color:var(--muted);font-size:7.5pt}
+.q{font-weight:800;color:var(--navy);font-size:var(--fs-text);margin-top:1.6mm;line-height:1.25}
+.q i{font-weight:600;color:var(--muted);font-size:8pt}
 
 /* Tick options */
-.opts{display:flex;flex-wrap:wrap;align-items:center;gap:1mm 4mm;font-size:var(--fs-option);
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:1mm 4.5mm;font-size:var(--fs-option);
   min-height:var(--line-h);padding:.6mm 0}
 .opts .lab{font-size:var(--fs-label);font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
-.o{display:inline-flex;align-items:center;gap:1.5mm}
-.b{width:var(--box);height:var(--box);border:.3mm solid var(--navy);border-radius:.8mm;display:inline-block;flex:none;background:#fff}
-.o small{color:var(--muted);font-size:7.5pt}
+.o{display:inline-flex;align-items:center;gap:1.6mm}
+.b{width:var(--box);height:var(--box);border:.3mm solid var(--navy);border-radius:.9mm;display:inline-block;flex:none;background:#fff}
+.o small{color:var(--muted);font-size:8pt}
 .oth{display:inline-flex;align-items:flex-end;gap:1.5mm;flex:1;min-width:30mm}
-.oth .ln{flex:1;border-bottom:.25mm solid #9aa3b5;height:4mm}
+.oth .ln{flex:1;border-bottom:.25mm solid #9aa3b5;height:4.5mm}
 
-.pgm{display:grid;grid-template-columns:1fr 1fr;gap:1.4mm 4mm;margin:1mm 0}
-.pgm .o{padding:1.2mm 2mm;border-radius:1.5mm;font-size:var(--fs-option)}
+.pgm{display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 4mm;margin:1.2mm 0 0}
+.pgm .o{padding:1.5mm 2.2mm;border-radius:1.5mm;font-size:var(--fs-option)}
 .pgm .o:nth-child(1){background:#e8f3ec}
 .pgm .o:nth-child(2){background:#fde6e2}
 .pgm .o:nth-child(3){background:#fdf0d6}
 .pgm .o:nth-child(4){background:#e4f1f9}
 
-/* PHOTO SQUARES */
+/* PASSPORT PHOTO BOX (35 x 45 mm) */
 .ph{
-  width:var(--ph);height:var(--ph);flex:none;
-  border:.35mm dashed var(--navy);border-radius:1.5mm;background:#f7f9fc;
+  width:var(--photo-w);height:var(--photo-h);flex:none;
+  border:.35mm dashed var(--navy);border-radius:1.2mm;background:#f7f9fc;
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-  line-height:1.25;color:var(--muted);
+  line-height:1.3;color:var(--muted);
 }
-.ph b{display:block;color:var(--navy);font-size:7.2pt;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
-.ph span{display:block;font-size:6pt;font-weight:600}
-.ph.child{--ph:var(--photo-child)}
-.ph.par{--ph:var(--photo-par)}
+.ph b{display:block;color:var(--navy);font-size:9pt;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.ph span{display:block;font-size:7.2pt;font-weight:600;margin-top:1mm}
+.ph em{display:block;font-size:6.5pt;font-style:normal;margin-top:1.5mm;color:#9aa3b5}
 
 /* Child block: fields left, photo right */
-.childwrap{display:flex;gap:4mm;align-items:flex-start}
-.childwrap .fields{flex:1;min-width:0}
+.childwrap{display:flex;gap:5mm;align-items:stretch}
+.childwrap .fields{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
 
-/* Mother / Father / Guardian cards */
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:1.4mm}
-.pcard{border:.3mm solid #dfe3ec;border-radius:2mm;padding:1.2mm 2.4mm 1.4mm;min-width:0}
-.pcard h3{font-size:8pt;color:var(--coral);text-transform:uppercase;letter-spacing:.08em;font-weight:800;line-height:1.2}
-.pcard h3 small{font-size:6.5pt;color:var(--muted);font-weight:600;text-transform:none;letter-spacing:0}
-.ptop{display:flex;gap:2mm;align-items:flex-start}
-.ptop .l{flex:1;min-width:0}
-.pcard .f{height:5.8mm}
+/* Mother / Father / Guardian cards (photo on top) */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.pcard{border:.3mm solid #dfe3ec;border-radius:2mm;padding:1.4mm 3mm 1.6mm;min-width:0;
+  display:flex;flex-direction:column;align-items:center}
+.pcard h3{align-self:flex-start;font-size:9pt;color:var(--coral);text-transform:uppercase;
+  letter-spacing:.08em;font-weight:800;line-height:1.2;margin-bottom:1.2mm}
+.pcard h3 small{font-size:7.5pt;color:var(--muted);font-weight:600;text-transform:none;letter-spacing:0}
+.pcard .f{width:100%}
 
 /* Declaration */
-.decl{background:var(--cream);border:.3mm solid #f1dfba;border-radius:2mm;padding:1.6mm 3mm}
-.decl .o{display:flex;align-items:flex-start;margin:.8mm 0;font-size:8.4pt;line-height:1.3}
-.decl .b{margin-top:.2mm}
-.decl .conf{font-size:7.3pt;color:var(--muted);margin-top:1mm;font-style:italic}
+.decl{background:var(--cream);border:.3mm solid #f1dfba;border-radius:2mm;padding:2mm 3.2mm}
+.decl .o{display:flex;align-items:flex-start;margin:1mm 0;font-size:9pt;line-height:1.3}
+.decl .b{margin-top:.3mm}
+.decl .conf{font-size:7.8pt;color:var(--muted);margin-top:1.2mm;font-style:italic}
 
 /* Signature strip */
 .sign{display:grid;grid-template-columns:62mm 62mm 1fr;gap:3mm}
-.sg{border:.3mm solid #cfd5e2;border-radius:1.5mm;padding:1.4mm 2.2mm;background:#fff;
+.sg{border:.3mm solid #cfd5e2;border-radius:1.5mm;padding:1.6mm 2.4mm;background:#fff;
   display:flex;flex-direction:column;min-width:0}
-.sg .t{font-size:7.2pt;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--navy)}
+.sg .t{font-size:7.8pt;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--navy)}
 .sg .area{height:var(--sign-h);border-bottom:.3mm solid var(--navy);margin-top:1mm;position:relative}
 .sg.pr{border-color:var(--gold)}
 .sg.pr .area{border:.3mm dashed var(--gold);border-radius:1mm;background:#fffdf7}
 .sg.pr .area::after{content:"Signature & Seal";position:absolute;right:2mm;bottom:1mm;
-  font-size:6.5pt;color:#c9a35a;font-weight:700}
-.sg .cap{font-size:7.3pt;color:var(--muted);margin-top:1mm;line-height:1.2}
+  font-size:7pt;color:#c9a35a;font-weight:700}
+.sg .cap{font-size:8pt;color:var(--muted);margin-top:1mm;line-height:1.2}
 .sg .cap b{color:var(--ink)}
 
 /* Office use */
-.office{border:.3mm dashed #9aa3b5;border-radius:2mm;padding:1.4mm 3mm;background:#f7f9fc}
-.office h3{font-size:7.5pt;color:var(--navy);text-transform:uppercase;letter-spacing:.1em;font-weight:800}
-.office .f{height:5.4mm}
-.office .opts{min-height:5mm;font-size:8.2pt;gap:.8mm 3.5mm}
+.office{border:.3mm dashed #9aa3b5;border-radius:2mm;padding:1.6mm 3.2mm;background:#f7f9fc}
+.office h3{font-size:8pt;color:var(--navy);text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+.office .f{height:6mm}
+.office .opts{min-height:5.5mm;font-size:9pt;gap:.8mm 4mm}
 
 /* Footer */
 .ft{margin-top:2.5mm;border-top:.3mm solid #dfe3ec;padding-top:1.4mm;text-align:center;
-  font-size:7.6pt;color:var(--muted);line-height:1.3}
+  font-size:8pt;color:var(--muted);line-height:1.3}
 .ft b{color:var(--navy)}
 
 @media print{
@@ -166,6 +165,7 @@ body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink);background:#e9e
 
   <div class="body">
 
+    <!-- Intro -->
     <div>
       <p class="intro">Thank you for considering <b>First Horizon</b>. Every child's journey is a partnership between child, parent and teacher. This short form helps us know your child and family <b>before we meet</b>. Our team will call you <b>within 24 hours</b>.</p>
       <div class="row">
@@ -174,6 +174,7 @@ body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink);background:#e9e
       </div>
     </div>
 
+    <!-- A. Child -->
     <div>
       <div class="sec"><div class="tag">A</div><h2>About Your Child</h2></div>
 
@@ -189,12 +190,19 @@ body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink);background:#e9e
             <span class="o"><span class="b"></span>Boy</span>
             <span class="o"><span class="b"></span>Prefer not to say</span>
           </div>
-          <div class="opts"><span class="lab">Attending a school / playgroup now?</span>
-            <span class="o"><span class="b"></span>Yes</span>
-            <span class="o"><span class="b"></span>No</span>
+          <div class="row">
+            <div class="f"><label>Languages at home</label></div>
+            <div class="f"><label>Siblings (name &amp; age)</label></div>
+          </div>
+          <div class="row">
+            <div class="opts" style="flex:none;min-height:0;padding:0 0 .8mm"><span class="lab">In school now?</span>
+              <span class="o"><span class="b"></span>Yes</span>
+              <span class="o"><span class="b"></span>No</span>
+            </div>
+            <div class="f"><label>If yes, name of school</label></div>
           </div>
         </div>
-        <div class="ph child"><b>Child</b><span>Paste photo<br>here</span></div>
+        <div class="ph"><b>Child</b><span>Paste passport<br>size photo here</span><em>35 × 45 mm</em></div>
       </div>
 
       <div class="q">Programme you are enquiring for <i>(age as on cut-off date; confirmed at admission)</i></div>
@@ -204,13 +212,9 @@ body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink);background:#e9e
         <span class="o"><span class="b"></span><b>Rising Star</b>&nbsp;LKG <small>(4–5 yrs)</small></span>
         <span class="o"><span class="b"></span><b>Shining Vista</b>&nbsp;UKG <small>(5–6 yrs)</small></span>
       </div>
-      <div class="row"><div class="f"><label>If attending, name of school / playgroup</label></div></div>
-      <div class="row">
-        <div class="f w2"><label>Languages spoken at home</label></div>
-        <div class="f w2"><label>Siblings (name &amp; age)</label></div>
-      </div>
     </div>
 
+    <!-- Health -->
     <div>
       <div class="q" style="margin-top:0">Health or learning needs we should know about <i>(optional · tick all that apply)</i></div>
       <div class="opts">
@@ -230,67 +234,50 @@ body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink);background:#e9e
         <span class="o"><span class="b"></span>Settles easily</span>
         <span class="o"><span class="b"></span>Needs time</span>
       </div>
-      <div class="opts"><span class="lab">Transport</span>
-        <span class="o"><span class="b"></span>Parent drop</span>
-        <span class="o"><span class="b"></span>School van</span>
-        <span class="o"><span class="b"></span>Other</span>
-      </div>
     </div>
 
+    <!-- B. Parents -->
     <div>
-      <div class="sec"><div class="tag">B</div><h2>Parents / Guardian</h2><span class="sub">Paste a recent photo in each box (guardian optional)</span></div>
+      <div class="sec"><div class="tag">B</div><h2>Parents / Guardian</h2><span class="sub">Paste a recent passport-size photo in each box (guardian optional)</span></div>
       <div class="trio">
 
         <div class="pcard">
-          <div class="ptop">
-            <div class="l">
-              <h3>Mother</h3>
-              <div class="f"><label>Full name</label></div>
-              <div class="f"><label>Occupation</label></div>
-              <div class="f"><label>Mobile</label></div>
-            </div>
-            <div class="ph par"><b>Mother</b><span>Paste photo<br>here</span></div>
-          </div>
-          <div class="f"><label>Email</label></div>
+          <h3>Mother</h3>
+          <div class="ph"><b>Mother</b><span>Paste passport<br>size photo here</span><em>35 × 45 mm</em></div>
+          <div class="f"><label>Full name</label></div>
+          <div class="f"><label>Occupation</label></div>
+          <div class="f"><label>Mobile</label></div>
         </div>
 
         <div class="pcard">
-          <div class="ptop">
-            <div class="l">
-              <h3>Father</h3>
-              <div class="f"><label>Full name</label></div>
-              <div class="f"><label>Occupation</label></div>
-              <div class="f"><label>Mobile</label></div>
-            </div>
-            <div class="ph par"><b>Father</b><span>Paste photo<br>here</span></div>
-          </div>
-          <div class="f"><label>Email</label></div>
+          <h3>Father</h3>
+          <div class="ph"><b>Father</b><span>Paste passport<br>size photo here</span><em>35 × 45 mm</em></div>
+          <div class="f"><label>Full name</label></div>
+          <div class="f"><label>Occupation</label></div>
+          <div class="f"><label>Mobile</label></div>
         </div>
 
         <div class="pcard">
-          <div class="ptop">
-            <div class="l">
-              <h3>Guardian <small>(if any)</small></h3>
-              <div class="f"><label>Full name</label></div>
-              <div class="f"><label>Relation</label></div>
-              <div class="f"><label>Mobile</label></div>
-            </div>
-            <div class="ph par"><b>Guardian</b><span>Paste photo<br>here</span></div>
-          </div>
-          <div class="f"><label>Email</label></div>
+          <h3>Guardian <small>(if any)</small></h3>
+          <div class="ph"><b>Guardian</b><span>Paste passport<br>size photo here</span><em>35 × 45 mm</em></div>
+          <div class="f"><label>Full name</label></div>
+          <div class="f"><label>Relation to child</label></div>
+          <div class="f"><label>Mobile</label></div>
         </div>
 
       </div>
     </div>
 
+    <!-- Address & contact -->
     <div>
       <div class="row"><div class="f"><label>Residential address</label></div></div>
       <div class="row"><div class="f"></div></div>
+      <div class="row"><div class="f"><label>Email (for admission updates)</label></div></div>
       <div class="opts"><span class="lab">Preferred contact</span>
         <span class="o"><span class="b"></span>Call</span>
         <span class="o"><span class="b"></span>WhatsApp</span>
         <span class="o"><span class="b"></span>Email</span>
-        <span class="lab" style="margin-left:4mm">Best time</span>
+        <span class="lab" style="margin-left:3mm">Best time</span>
         <span class="o"><span class="b"></span>Morning</span>
         <span class="o"><span class="b"></span>Afternoon</span>
         <span class="o"><span class="b"></span>Evening</span>
@@ -389,6 +376,11 @@ body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink);background:#e9e
         <span class="o"><span class="b"></span>Flyer / hoarding</span>
         <span class="o"><span class="b"></span>Website</span>
         <span class="o"><span class="b"></span>Other</span>
+      </div>
+      <div class="opts"><span class="lab">Transport needed</span>
+        <span class="o"><span class="b"></span>Parent drop</span>
+        <span class="o"><span class="b"></span>School van</span>
+        <span class="o"><span class="b"></span>Not sure yet</span>
       </div>
       <div class="opts"><span class="lab">Campus visit</span>
         <span class="o"><span class="b"></span>Weekday</span>
