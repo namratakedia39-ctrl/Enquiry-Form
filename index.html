@@ -14,11 +14,12 @@
   --fs-label:7.2pt;
   --fs-option:8.8pt;
   --box:3.8mm;
-  --line-h:6mm;        /* height of one writing line */
-  --ans-min:11mm;      /* minimum height of a handwriting area (it grows to fill the page) */
+  --line-h:6mm;
   --sign-h:13mm;
+  --photo-child:26mm;   /* child photo square */
+  --photo-par:22mm;     /* mother / father / guardian photo squares */
   --logo-height:13mm;
-  --logo-text:block;   /* set to none if your logo already shows the name */
+  --logo-text:block;    /* set to none if your logo already shows the name */
   /* ======================= */
   --navy:#16294D; --gold:#F2A93B; --coral:#EE7B6B; --sage:#8FBF9F;
   --sky:#BFDDF0; --cream:#FFF9F0; --ink:#2B2F3A; --muted:#6b7183;
@@ -36,9 +37,13 @@ body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink);background:#e9e
 .page > *{flex-shrink:0}
 .page.over{outline:3px solid red}
 
+/* Body: spreads leftover space evenly BETWEEN sections */
+.body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.body > *{flex-shrink:0}
+
 /* Header */
 .hd{display:flex;align-items:center;justify-content:space-between;
-  border-bottom:.7mm solid var(--gold);padding-bottom:2mm;margin-bottom:2mm}
+  border-bottom:.7mm solid var(--gold);padding-bottom:2mm;margin-bottom:2.5mm}
 .brand{display:flex;align-items:center;gap:3mm}
 .brand img{height:var(--logo-height);width:auto;display:block}
 .brand .nm{display:var(--logo-text);line-height:1.1}
@@ -48,11 +53,11 @@ body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink);background:#e9e
 .ttl h1{font-family:'Fraunces',serif;font-size:15pt;color:var(--navy);line-height:1.1}
 .ttl p{font-size:7.5pt;color:var(--coral);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 
-.intro{font-size:var(--fs-text);color:var(--muted);line-height:1.35;margin-bottom:1mm}
+.intro{font-size:var(--fs-text);color:var(--muted);line-height:1.35;margin-bottom:1.5mm}
 .intro b{color:var(--navy)}
 
 /* Section titles */
-.sec{display:flex;align-items:center;gap:2mm;margin:3mm 0 1mm}
+.sec{display:flex;align-items:center;gap:2mm;margin:0 0 1mm}
 .sec .tag{width:6mm;height:6mm;border-radius:1.5mm;background:var(--navy);color:var(--gold);
   font-family:'Fraunces',serif;font-weight:700;font-size:10pt;display:flex;align-items:center;justify-content:center}
 .sec h2{font-family:'Fraunces',serif;font-size:11pt;color:var(--navy)}
@@ -65,24 +70,18 @@ body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink);background:#e9e
 .f label{white-space:nowrap;font-size:var(--fs-label);font-weight:800;color:var(--muted);
   text-transform:uppercase;letter-spacing:.03em}
 .f.w2{flex:2}
-.q{font-weight:800;color:var(--navy);font-size:var(--fs-text);margin-top:1.6mm;line-height:1.25}
+.q{font-weight:800;color:var(--navy);font-size:var(--fs-text);margin-top:1.4mm;line-height:1.25}
 .q i{font-weight:600;color:var(--muted);font-size:7.5pt}
 
-/* Handwriting area: ruled lines, grows to use leftover space */
-.ans{
-  flex:1 1 0;min-height:var(--ans-min);
-  background:linear-gradient(to bottom,transparent calc(100% - .25mm),#9aa3b5 0);
-  background-size:100% var(--line-h);
-  background-repeat:repeat-y;
-  background-position:left bottom;
-}
-
+/* Tick options */
 .opts{display:flex;flex-wrap:wrap;align-items:center;gap:1mm 4mm;font-size:var(--fs-option);
   min-height:var(--line-h);padding:.6mm 0}
 .opts .lab{font-size:var(--fs-label);font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 .o{display:inline-flex;align-items:center;gap:1.5mm}
 .b{width:var(--box);height:var(--box);border:.3mm solid var(--navy);border-radius:.8mm;display:inline-block;flex:none;background:#fff}
 .o small{color:var(--muted);font-size:7.5pt}
+.oth{display:inline-flex;align-items:flex-end;gap:1.5mm;flex:1;min-width:30mm}
+.oth .ln{flex:1;border-bottom:.25mm solid #9aa3b5;height:4mm}
 
 .pgm{display:grid;grid-template-columns:1fr 1fr;gap:1.4mm 4mm;margin:1mm 0}
 .pgm .o{padding:1.2mm 2mm;border-radius:1.5mm;font-size:var(--fs-option)}
@@ -91,19 +90,39 @@ body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink);background:#e9e
 .pgm .o:nth-child(3){background:#fdf0d6}
 .pgm .o:nth-child(4){background:#e4f1f9}
 
-/* Parent boxes share leftover space on page 1 */
-.pbox{flex:1 1 0;display:flex;flex-direction:column;justify-content:space-between;
-  border:.3mm solid #dfe3ec;border-radius:2mm;padding:1.2mm 3mm 1.4mm;margin-top:1.6mm}
-.pbox h3{font-size:8pt;color:var(--coral);text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+/* PHOTO SQUARES */
+.ph{
+  width:var(--ph);height:var(--ph);flex:none;
+  border:.35mm dashed var(--navy);border-radius:1.5mm;background:#f7f9fc;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  line-height:1.25;color:var(--muted);
+}
+.ph b{display:block;color:var(--navy);font-size:7.2pt;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.ph span{display:block;font-size:6pt;font-weight:600}
+.ph.child{--ph:var(--photo-child)}
+.ph.par{--ph:var(--photo-par)}
+
+/* Child block: fields left, photo right */
+.childwrap{display:flex;gap:4mm;align-items:flex-start}
+.childwrap .fields{flex:1;min-width:0}
+
+/* Mother / Father / Guardian cards */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:1.4mm}
+.pcard{border:.3mm solid #dfe3ec;border-radius:2mm;padding:1.2mm 2.4mm 1.4mm;min-width:0}
+.pcard h3{font-size:8pt;color:var(--coral);text-transform:uppercase;letter-spacing:.08em;font-weight:800;line-height:1.2}
+.pcard h3 small{font-size:6.5pt;color:var(--muted);font-weight:600;text-transform:none;letter-spacing:0}
+.ptop{display:flex;gap:2mm;align-items:flex-start}
+.ptop .l{flex:1;min-width:0}
+.pcard .f{height:5.8mm}
 
 /* Declaration */
-.decl{background:var(--cream);border:.3mm solid #f1dfba;border-radius:2mm;padding:1.6mm 3mm;margin-top:3mm}
+.decl{background:var(--cream);border:.3mm solid #f1dfba;border-radius:2mm;padding:1.6mm 3mm}
 .decl .o{display:flex;align-items:flex-start;margin:.8mm 0;font-size:8.4pt;line-height:1.3}
 .decl .b{margin-top:.2mm}
 .decl .conf{font-size:7.3pt;color:var(--muted);margin-top:1mm;font-style:italic}
 
 /* Signature strip */
-.sign{display:grid;grid-template-columns:62mm 62mm 1fr;gap:3mm;margin-top:3mm}
+.sign{display:grid;grid-template-columns:62mm 62mm 1fr;gap:3mm}
 .sg{border:.3mm solid #cfd5e2;border-radius:1.5mm;padding:1.4mm 2.2mm;background:#fff;
   display:flex;flex-direction:column;min-width:0}
 .sg .t{font-size:7.2pt;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--navy)}
@@ -116,13 +135,13 @@ body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink);background:#e9e
 .sg .cap b{color:var(--ink)}
 
 /* Office use */
-.office{margin-top:3mm;border:.3mm dashed #9aa3b5;border-radius:2mm;padding:1.4mm 3mm;background:#f7f9fc}
+.office{border:.3mm dashed #9aa3b5;border-radius:2mm;padding:1.4mm 3mm;background:#f7f9fc}
 .office h3{font-size:7.5pt;color:var(--navy);text-transform:uppercase;letter-spacing:.1em;font-weight:800}
 .office .f{height:5.4mm}
 .office .opts{min-height:5mm;font-size:8.2pt;gap:.8mm 3.5mm}
 
 /* Footer */
-.ft{margin-top:3mm;border-top:.3mm solid #dfe3ec;padding-top:1.4mm;text-align:center;
+.ft{margin-top:2.5mm;border-top:.3mm solid #dfe3ec;padding-top:1.4mm;text-align:center;
   font-size:7.6pt;color:var(--muted);line-height:1.3}
 .ft b{color:var(--navy)}
 
@@ -145,87 +164,139 @@ body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink);background:#e9e
     <div class="ttl"><h1>Admission Enquiry Form</h1><p>Academic Year 2027-28</p></div>
   </div>
 
-  <p class="intro">Thank you for considering <b>First Horizon</b>. Every child's journey is a partnership between child, parent and teacher. This short form helps us know your child and family <b>before we meet</b>. Our team will call you <b>within 24 hours</b>.</p>
+  <div class="body">
 
-  <div class="row">
-    <div class="f"><label>Enquiry date</label></div>
-    <div class="f"><label>Form no. (office)</label></div>
-  </div>
-
-  <div class="sec"><div class="tag">A</div><h2>About Your Child</h2></div>
-  <div class="row">
-    <div class="f w2"><label>Child's full name</label></div>
-    <div class="f"><label>Pet name at home</label></div>
-  </div>
-  <div class="row">
-    <div class="f"><label>Date of birth</label></div>
-    <div class="opts" style="flex:1.3"><span class="lab">Gender</span>
-      <span class="o"><span class="b"></span>Girl</span>
-      <span class="o"><span class="b"></span>Boy</span>
-      <span class="o"><span class="b"></span>Prefer not to say</span>
+    <div>
+      <p class="intro">Thank you for considering <b>First Horizon</b>. Every child's journey is a partnership between child, parent and teacher. This short form helps us know your child and family <b>before we meet</b>. Our team will call you <b>within 24 hours</b>.</p>
+      <div class="row">
+        <div class="f"><label>Enquiry date</label></div>
+        <div class="f"><label>Form no. (office)</label></div>
+      </div>
     </div>
-  </div>
 
-  <div class="q">Programme you are enquiring for <i>(age as on cut-off date; confirmed at admission)</i></div>
-  <div class="pgm">
-    <span class="o"><span class="b"></span><b>Tiny Seed</b>&nbsp;Playgroup <small>(2–3 yrs)</small></span>
-    <span class="o"><span class="b"></span><b>Little Blossom</b>&nbsp;Nursery <small>(3–4 yrs)</small></span>
-    <span class="o"><span class="b"></span><b>Rising Star</b>&nbsp;LKG <small>(4–5 yrs)</small></span>
-    <span class="o"><span class="b"></span><b>Shining Vista</b>&nbsp;UKG <small>(5–6 yrs)</small></span>
-  </div>
+    <div>
+      <div class="sec"><div class="tag">A</div><h2>About Your Child</h2></div>
 
-  <div class="opts"><span class="lab">Attending a school / playgroup now?</span>
-    <span class="o"><span class="b"></span>Yes</span>
-    <span class="o"><span class="b"></span>No</span>
-  </div>
-  <div class="row">
-    <div class="f"><label>If yes, name of school / playgroup</label></div>
-  </div>
-  <div class="row">
-    <div class="f w2"><label>Languages spoken at home</label></div>
-    <div class="f w2"><label>Siblings (name &amp; age)</label></div>
-  </div>
+      <div class="childwrap">
+        <div class="fields">
+          <div class="row"><div class="f"><label>Child's full name</label></div></div>
+          <div class="row">
+            <div class="f"><label>Pet name at home</label></div>
+            <div class="f"><label>Date of birth</label></div>
+          </div>
+          <div class="opts"><span class="lab">Gender</span>
+            <span class="o"><span class="b"></span>Girl</span>
+            <span class="o"><span class="b"></span>Boy</span>
+            <span class="o"><span class="b"></span>Prefer not to say</span>
+          </div>
+          <div class="opts"><span class="lab">Attending a school / playgroup now?</span>
+            <span class="o"><span class="b"></span>Yes</span>
+            <span class="o"><span class="b"></span>No</span>
+          </div>
+        </div>
+        <div class="ph child"><b>Child</b><span>Paste photo<br>here</span></div>
+      </div>
 
-  <div class="q">Health, allergies or learning needs we should know about <i>(optional)</i></div>
-  <div class="ans"></div>
-
-  <div class="sec"><div class="tag">B</div><h2>Parents / Guardians</h2></div>
-  <div class="pbox">
-    <h3>Parent / Guardian 1</h3>
-    <div class="row">
-      <div class="f w2"><label>Full name</label></div>
-      <div class="f"><label>Relationship</label></div>
+      <div class="q">Programme you are enquiring for <i>(age as on cut-off date; confirmed at admission)</i></div>
+      <div class="pgm">
+        <span class="o"><span class="b"></span><b>Tiny Seed</b>&nbsp;Playgroup <small>(2–3 yrs)</small></span>
+        <span class="o"><span class="b"></span><b>Little Blossom</b>&nbsp;Nursery <small>(3–4 yrs)</small></span>
+        <span class="o"><span class="b"></span><b>Rising Star</b>&nbsp;LKG <small>(4–5 yrs)</small></span>
+        <span class="o"><span class="b"></span><b>Shining Vista</b>&nbsp;UKG <small>(5–6 yrs)</small></span>
+      </div>
+      <div class="row"><div class="f"><label>If attending, name of school / playgroup</label></div></div>
+      <div class="row">
+        <div class="f w2"><label>Languages spoken at home</label></div>
+        <div class="f w2"><label>Siblings (name &amp; age)</label></div>
+      </div>
     </div>
-    <div class="row">
-      <div class="f"><label>Occupation</label></div>
-      <div class="f"><label>Mobile</label></div>
-    </div>
-    <div class="row"><div class="f"><label>Email</label></div></div>
-  </div>
-  <div class="pbox">
-    <h3>Parent / Guardian 2</h3>
-    <div class="row">
-      <div class="f w2"><label>Full name</label></div>
-      <div class="f"><label>Relationship</label></div>
-    </div>
-    <div class="row">
-      <div class="f"><label>Occupation</label></div>
-      <div class="f"><label>Mobile</label></div>
-    </div>
-    <div class="row"><div class="f"><label>Email</label></div></div>
-  </div>
 
-  <div class="q">Residential address</div>
-  <div class="ans"></div>
+    <div>
+      <div class="q" style="margin-top:0">Health or learning needs we should know about <i>(optional · tick all that apply)</i></div>
+      <div class="opts">
+        <span class="o"><span class="b"></span>None known</span>
+        <span class="o"><span class="b"></span>Food / other allergy</span>
+        <span class="o"><span class="b"></span>Asthma</span>
+        <span class="o"><span class="b"></span>Vision / hearing</span>
+        <span class="o"><span class="b"></span>Speech support</span>
+        <span class="o"><span class="b"></span>Other</span>
+        <span class="oth"><span class="ln"></span></span>
+      </div>
+      <div class="opts"><span class="lab">Toilet routine</span>
+        <span class="o"><span class="b"></span>Independent</span>
+        <span class="o"><span class="b"></span>Learning</span>
+        <span class="o"><span class="b"></span>Not yet</span>
+        <span class="lab" style="margin-left:3mm">Away from parents</span>
+        <span class="o"><span class="b"></span>Settles easily</span>
+        <span class="o"><span class="b"></span>Needs time</span>
+      </div>
+      <div class="opts"><span class="lab">Transport</span>
+        <span class="o"><span class="b"></span>Parent drop</span>
+        <span class="o"><span class="b"></span>School van</span>
+        <span class="o"><span class="b"></span>Other</span>
+      </div>
+    </div>
 
-  <div class="opts" style="margin-top:1mm"><span class="lab">Preferred contact</span>
-    <span class="o"><span class="b"></span>Call</span>
-    <span class="o"><span class="b"></span>WhatsApp</span>
-    <span class="o"><span class="b"></span>Email</span>
-    <span class="lab" style="margin-left:4mm">Best time</span>
-    <span class="o"><span class="b"></span>Morning</span>
-    <span class="o"><span class="b"></span>Afternoon</span>
-    <span class="o"><span class="b"></span>Evening</span>
+    <div>
+      <div class="sec"><div class="tag">B</div><h2>Parents / Guardian</h2><span class="sub">Paste a recent photo in each box (guardian optional)</span></div>
+      <div class="trio">
+
+        <div class="pcard">
+          <div class="ptop">
+            <div class="l">
+              <h3>Mother</h3>
+              <div class="f"><label>Full name</label></div>
+              <div class="f"><label>Occupation</label></div>
+              <div class="f"><label>Mobile</label></div>
+            </div>
+            <div class="ph par"><b>Mother</b><span>Paste photo<br>here</span></div>
+          </div>
+          <div class="f"><label>Email</label></div>
+        </div>
+
+        <div class="pcard">
+          <div class="ptop">
+            <div class="l">
+              <h3>Father</h3>
+              <div class="f"><label>Full name</label></div>
+              <div class="f"><label>Occupation</label></div>
+              <div class="f"><label>Mobile</label></div>
+            </div>
+            <div class="ph par"><b>Father</b><span>Paste photo<br>here</span></div>
+          </div>
+          <div class="f"><label>Email</label></div>
+        </div>
+
+        <div class="pcard">
+          <div class="ptop">
+            <div class="l">
+              <h3>Guardian <small>(if any)</small></h3>
+              <div class="f"><label>Full name</label></div>
+              <div class="f"><label>Relation</label></div>
+              <div class="f"><label>Mobile</label></div>
+            </div>
+            <div class="ph par"><b>Guardian</b><span>Paste photo<br>here</span></div>
+          </div>
+          <div class="f"><label>Email</label></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div>
+      <div class="row"><div class="f"><label>Residential address</label></div></div>
+      <div class="row"><div class="f"></div></div>
+      <div class="opts"><span class="lab">Preferred contact</span>
+        <span class="o"><span class="b"></span>Call</span>
+        <span class="o"><span class="b"></span>WhatsApp</span>
+        <span class="o"><span class="b"></span>Email</span>
+        <span class="lab" style="margin-left:4mm">Best time</span>
+        <span class="o"><span class="b"></span>Morning</span>
+        <span class="o"><span class="b"></span>Afternoon</span>
+        <span class="o"><span class="b"></span>Evening</span>
+      </div>
+    </div>
+
   </div>
 
   <div class="ft"><b>First Horizon by Dnyanoday</b> · Madhav Nagar, Kaulkhed, Akola · Page 1 of 2 — please turn over</div>
@@ -241,84 +312,133 @@ body{font-family:'Nunito Sans',Arial,sans-serif;color:var(--ink);background:#e9e
     <div class="ttl"><h1>Admission Enquiry Form</h1><p>Academic Year 2027-28</p></div>
   </div>
 
-  <div class="sec" style="margin-top:0"><div class="tag">C</div><h2>Getting to Know Your Child</h2></div>
-  <div class="q" style="margin-top:0">What makes your child light up or smile?</div>
-  <div class="ans"></div>
-  <div class="q">What is your child curious about these days?</div>
-  <div class="ans"></div>
-  <div class="q">Is there anything you would like us to understand or gently support? <i>(e.g. shyness, separation, routines)</i></div>
-  <div class="ans"></div>
-  <div class="q">What do you hope your child will carry with them from these early years?</div>
-  <div class="ans"></div>
+  <div class="body">
 
-  <div class="sec"><div class="tag">D</div><h2>Our Partnership</h2><span class="sub">Tick what you would love to be part of</span></div>
-  <div class="opts">
-    <span class="o"><span class="b"></span>Home Horizon activities</span>
-    <span class="o"><span class="b"></span>Parent workshops</span>
-    <span class="o"><span class="b"></span>Progress update meetings</span>
-    <span class="o"><span class="b"></span>Career Corner (share your profession)</span>
-    <span class="o"><span class="b"></span>Festivals &amp; community events</span>
-  </div>
-  <div class="opts"><span class="lab">Time per day you can give your child's learning at home</span>
-    <span class="o"><span class="b"></span>15 min</span>
-    <span class="o"><span class="b"></span>30 min</span>
-    <span class="o"><span class="b"></span>1 hour or more</span>
-  </div>
+    <div>
+      <div class="sec"><div class="tag">C</div><h2>Getting to Know Your Child</h2><span class="sub">Tick all that apply</span></div>
 
-  <div class="sec"><div class="tag">E</div><h2>Your Next Step</h2></div>
-  <div class="opts"><span class="lab">How did you hear about us?</span>
-    <span class="o"><span class="b"></span>Friend / family</span>
-    <span class="o"><span class="b"></span>Social media</span>
-    <span class="o"><span class="b"></span>Flyer / hoarding</span>
-    <span class="o"><span class="b"></span>Website</span>
-    <span class="o"><span class="b"></span>Other</span>
-  </div>
-  <div class="opts"><span class="lab">Campus visit</span>
-    <span class="o"><span class="b"></span>Weekday</span>
-    <span class="o"><span class="b"></span>Saturday</span>
-    <span class="o"><span class="b"></span>Call me to decide</span>
-  </div>
-  <div class="row"><div class="f"><label>Preferred visit date</label></div></div>
+      <div class="q" style="margin-top:0">What makes your child light up?</div>
+      <div class="opts">
+        <span class="o"><span class="b"></span>Music &amp; dance</span>
+        <span class="o"><span class="b"></span>Stories</span>
+        <span class="o"><span class="b"></span>Drawing &amp; colours</span>
+        <span class="o"><span class="b"></span>Blocks &amp; building</span>
+        <span class="o"><span class="b"></span>Outdoor play</span>
+        <span class="o"><span class="b"></span>Animals &amp; nature</span>
+        <span class="o"><span class="b"></span>Other</span>
+        <span class="oth"><span class="ln"></span></span>
+      </div>
 
-  <div class="decl">
-    <div class="o"><span class="b"></span><span>I confirm that the information given above is correct.</span></div>
-    <div class="o"><span class="b"></span><span>I agree that First Horizon may contact me by call, WhatsApp or email about admissions.</span></div>
-    <div class="o"><span class="b"></span><span>I understand this is an enquiry and not a confirmation of admission, and that First Horizon is currently undergoing formal registration.</span></div>
-    <div class="conf">Your information is kept confidential and used only for admission communication.</div>
-  </div>
+      <div class="q">What is your child curious about these days?</div>
+      <div class="opts">
+        <span class="o"><span class="b"></span>How things work</span>
+        <span class="o"><span class="b"></span>Vehicles</span>
+        <span class="o"><span class="b"></span>Letters &amp; numbers</span>
+        <span class="o"><span class="b"></span>Pretend play</span>
+        <span class="o"><span class="b"></span>Plants &amp; insects</span>
+        <span class="o"><span class="b"></span>Other</span>
+        <span class="oth"><span class="ln"></span></span>
+      </div>
 
-  <div class="sign">
-    <div class="sg">
-      <span class="t">Parent / Guardian signature</span>
-      <div class="area"></div>
-      <div class="cap">Name: ______________________________</div>
-    </div>
-    <div class="sg pr">
-      <span class="t">Principal's signature &amp; seal</span>
-      <div class="area"></div>
-      <div class="cap"><b>Principal</b>, First Horizon by Dnyanoday</div>
-    </div>
-    <div class="sg">
-      <span class="t">Date</span>
-      <div class="area"></div>
-      <div class="cap">DD / MM / YYYY</div>
-    </div>
-  </div>
+      <div class="q">Is there anything you would like us to gently support?</div>
+      <div class="opts">
+        <span class="o"><span class="b"></span>Shyness</span>
+        <span class="o"><span class="b"></span>Separation</span>
+        <span class="o"><span class="b"></span>Routines</span>
+        <span class="o"><span class="b"></span>Sharing</span>
+        <span class="o"><span class="b"></span>Food habits</span>
+        <span class="o"><span class="b"></span>Speech</span>
+        <span class="o"><span class="b"></span>Nothing now</span>
+        <span class="o"><span class="b"></span>Other</span>
+        <span class="oth"><span class="ln"></span></span>
+      </div>
 
-  <div class="office">
-    <h3>For office use only</h3>
-    <div class="row">
-      <div class="f"><label>Received by</label></div>
-      <div class="f"><label>Call made on</label></div>
-      <div class="f"><label>Visit date</label></div>
+      <div class="q">What do you hope your child will carry from these early years? <i>(choose up to 3)</i></div>
+      <div class="opts">
+        <span class="o"><span class="b"></span>Confidence</span>
+        <span class="o"><span class="b"></span>Kindness</span>
+        <span class="o"><span class="b"></span>Curiosity</span>
+        <span class="o"><span class="b"></span>Independence</span>
+        <span class="o"><span class="b"></span>Love of learning</span>
+        <span class="o"><span class="b"></span>Good habits</span>
+        <span class="o"><span class="b"></span>Joy</span>
+      </div>
     </div>
-    <div class="opts">
-      <span class="o"><span class="b"></span>Call done</span>
-      <span class="o"><span class="b"></span>Visit scheduled</span>
-      <span class="o"><span class="b"></span>Application issued</span>
-      <span class="o"><span class="b"></span>Offer made</span>
-      <span class="o"><span class="b"></span>Confirmed</span>
+
+    <div>
+      <div class="sec"><div class="tag">D</div><h2>Our Partnership</h2><span class="sub">Tick what you would love to be part of</span></div>
+      <div class="opts">
+        <span class="o"><span class="b"></span>Home Horizon activities</span>
+        <span class="o"><span class="b"></span>Parent workshops</span>
+        <span class="o"><span class="b"></span>Progress update meetings</span>
+        <span class="o"><span class="b"></span>Career Corner (share your profession)</span>
+        <span class="o"><span class="b"></span>Festivals &amp; community events</span>
+      </div>
+      <div class="opts"><span class="lab">Time per day you can give your child's learning at home</span>
+        <span class="o"><span class="b"></span>15 min</span>
+        <span class="o"><span class="b"></span>30 min</span>
+        <span class="o"><span class="b"></span>1 hour or more</span>
+      </div>
     </div>
+
+    <div>
+      <div class="sec"><div class="tag">E</div><h2>Your Next Step</h2></div>
+      <div class="opts"><span class="lab">How did you hear about us?</span>
+        <span class="o"><span class="b"></span>Friend / family</span>
+        <span class="o"><span class="b"></span>Social media</span>
+        <span class="o"><span class="b"></span>Flyer / hoarding</span>
+        <span class="o"><span class="b"></span>Website</span>
+        <span class="o"><span class="b"></span>Other</span>
+      </div>
+      <div class="opts"><span class="lab">Campus visit</span>
+        <span class="o"><span class="b"></span>Weekday</span>
+        <span class="o"><span class="b"></span>Saturday</span>
+        <span class="o"><span class="b"></span>Call me to decide</span>
+      </div>
+      <div class="row"><div class="f"><label>Preferred visit date</label></div></div>
+    </div>
+
+    <div class="decl">
+      <div class="o"><span class="b"></span><span>I confirm that the information given above is correct.</span></div>
+      <div class="o"><span class="b"></span><span>I agree that First Horizon may contact me by call, WhatsApp or email about admissions.</span></div>
+      <div class="o"><span class="b"></span><span>I understand this is an enquiry and not a confirmation of admission, and that First Horizon is currently undergoing formal registration.</span></div>
+      <div class="conf">Your information and photographs are kept confidential and used only for admission records and communication.</div>
+    </div>
+
+    <div class="sign">
+      <div class="sg">
+        <span class="t">Parent / Guardian signature</span>
+        <div class="area"></div>
+        <div class="cap">Name: ______________________________</div>
+      </div>
+      <div class="sg pr">
+        <span class="t">Principal's signature &amp; seal</span>
+        <div class="area"></div>
+        <div class="cap"><b>Principal</b>, First Horizon by Dnyanoday</div>
+      </div>
+      <div class="sg">
+        <span class="t">Date</span>
+        <div class="area"></div>
+        <div class="cap">DD / MM / YYYY</div>
+      </div>
+    </div>
+
+    <div class="office">
+      <h3>For office use only</h3>
+      <div class="row">
+        <div class="f"><label>Received by</label></div>
+        <div class="f"><label>Call made on</label></div>
+        <div class="f"><label>Visit date</label></div>
+      </div>
+      <div class="opts">
+        <span class="o"><span class="b"></span>Call done</span>
+        <span class="o"><span class="b"></span>Visit scheduled</span>
+        <span class="o"><span class="b"></span>Application issued</span>
+        <span class="o"><span class="b"></span>Offer made</span>
+        <span class="o"><span class="b"></span>Confirmed</span>
+      </div>
+    </div>
+
   </div>
 
   <div class="ft">📞 7588091984 · 💬 WhatsApp 7887891059 · ✉ firsthorizonadmin@gmail.com · 🌐 firsthorizon.in · Madhav Nagar, Kaulkhed, Akola · Page 2 of 2</div>
